@@ -1,0 +1,94 @@
+# Core ML + embeddings
+torch>=2.2,<3
+transformers>=4.40
+sentence-transformers>=3.0
+huggingface-hub>=0.23
+
+# Vector store
+faiss-cpu>=1.7.4
+
+# Haystack
+farm-haystack[faiss]>=1.23
+
+# OCR / PDF / DOCX / Images
+pdfminer.six>=20231228
+PyMuPDF>=1.24
+pdf2image>=1.17
+pytesseract>=0.3.10
+Pillow>=10.0
+python-docx>=1.1
+
+# Utilities
+python-dotenv>=1.0
+requests>=2.31
+tqdm>=4.66
+
+# Optional, but recommended for HTML parsing
+beautifulsoup4>=4.12
+
+# =====================
+# Core ML + Embeddings
+# =====================
+# PyTorch (CPU/GPU as per your env)
+torch>=2.2,<3
+# HF stack
+transformers>=4.40
+sentence-transformers>=3.0
+huggingface-hub>=0.23
+
+# =====================
+# Vector store / Retrieval
+# =====================
+faiss-cpu>=1.7.4
+farm-haystack[faiss]>=1.23
+# Fuzzy (fallback)
+rapidfuzz>=3.9
+
+# =====================
+# Reranking (Cross-Encoder)
+# =====================
+# NOTE: model is switchable via env var RERANKER_MODEL in v11.py
+# Default: cross-encoder/ms-marco-MiniLM-L-6-v2
+# Optional (set via env): BAAI/bge-reranker-v2-m3
+
+# =====================
+# Ontology / JSON-LD (optional but useful for Transparency-AP_IT)
+# =====================
+rdflib>=7.0
+rdflib-jsonld>=0.6.3
+# If you prefer a lightweight path-only loader you can omit these two.
+
+# =====================
+# OCR / PDF / DOCX / Images
+# =====================
+pdfminer.six>=20231228
+PyMuPDF>=1.24
+pdf2image>=1.17
+pytesseract>=0.3.10
+Pillow>=10.0
+python-docx>=1.1
+
+# =====================
+# XML / AKN parsing
+# =====================
+lxml>=4.9
+
+# =====================
+# Utilities
+# =====================
+python-dotenv>=1.0
+requests>=2.31
+tqdm>=4.66
+beautifulsoup4>=4.12
+unidecode>=1.3
+orjson>=3.9
+
+# =====================
+# NLP helpers used in logs
+# =====================
+quantulum3>=0.9
+
+# Notes:
+# - For PDF OCR on macOS you also need the external binaries: poppler (for pdf2image) and tesseract(+ita).
+# - On Apple Silicon, if you install torch via pip and hit issues, consider the official wheel index or conda.
+# - If you use GPU, install the CUDA-enabled torch per PyTorch instructions and keep the same version range.
